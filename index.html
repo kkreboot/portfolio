@@ -6,39 +6,44 @@
 <title>Krishna Kumar Godara | Computational physics, IIT Jodhpur</title>
 <meta name="description" content="Krishna Kumar Godara is a PhD researcher at IIT Jodhpur who simulates granular matter, active matter and other systems far from equilibrium.">
 <link rel="canonical" href="https://kkreboot.github.io/portfolio/">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2310203a'/><circle cx='20' cy='44' r='11' fill='%235b93d0'/><circle cx='43' cy='44' r='11' fill='%235b93d0'/><circle cx='31.5' cy='24' r='10' fill='%23e09a3e'/></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23150b45'/><circle cx='20' cy='44' r='11' fill='%235b93d0'/><circle cx='43' cy='44' r='11' fill='%235b93d0'/><circle cx='31.5' cy='24' r='10' fill='%23e09a3e'/></svg>">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kkreboot.github.io/portfolio/">
 <meta property="og:title" content="Krishna Kumar Godara | Computational physics, IIT Jodhpur">
 <meta property="og:description" content="PhD researcher simulating granular matter, active matter and other systems far from equilibrium.">
 <meta property="og:image" content="https://kkreboot.github.io/portfolio/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#090d18">
+<meta name="theme-color" content="#150b45">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#research">Skip to content</a>
-<div class="first" id="top">
 <header class="bar">
   <a class="name" href="#top">Krishna Kumar Godara</a>
-  <nav aria-label="Main">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
     <a href="#research">Research</a>
-    <a href="#conferences">Conferences</a>
     <a href="#projects">Projects</a>
+    <a href="#conferences">Conferences</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
-    <a href="Resume_v2_1.pdf">CV</a>
   </nav>
 </header>
+
+<main id="top">
 <section class="hero" aria-labelledby="title">
   <div class="stage">
     <canvas id="pile" role="img" aria-label="Live simulation of grains poured into a pile, coloured by the forces inside each grain"></canvas>
     <div class="intro">
-      <h1 id="title">I study how grains hold each other up.</h1>
-      <p>I'm a PhD researcher in computational physics at IIT Jodhpur, working with <a href="https://home.iitj.ac.in/~prabhat.jaiswal/">Dr. Prabhat K. Jaiswal</a>. I simulate granular matter, active matter and other systems far from equilibrium.</p>
+      <h1 id="title">Krishna Kumar <span>Godara</span></h1>
+      <div>
+        <p class="line">I study how grains hold each other up.</p>
+        <p>PhD researcher in computational physics at IIT Jodhpur, working with <a href="https://home.iitj.ac.in/~prabhat.jaiswal/">Dr. Prabhat K. Jaiswal</a> on granular matter, active matter and other systems far from equilibrium.</p>
+        <p class="actions"><a class="btn" href="Resume_v2_1.pdf">View CV</a> <a class="btn ghost" href="#contact">Get in touch</a></p>
+      </div>
     </div>
   </div>
   <div class="ground">
@@ -47,35 +52,32 @@
       <label for="mu">Friction <output id="mu-out" for="mu">0.50</output></label>
       <input id="mu" type="range" min="0.1" max="1" step="0.05" value="0.5">
     </div>
-    <button id="again" type="button">Pour again</button>
+    <button id="again" class="btn ghost" type="button">Pour again</button>
   </div>
 </section>
-</div>
 
-<main>
-
-<section id="research">
-  <div class="block head">
+<section id="research" class="block">
+  <div class="head">
     <h2>Research</h2>
-    <p>Four kinds of system, one question: how does order come out of many simple parts? Every picture here is a small simulation running in your browser. They are illustrations, not research data.</p>
+    <p>Each panel is a small simulation running in your browser. They are illustrations, not research data.</p>
   </div>
-  <article class="theme wide">
-    <canvas data-scene="jam" role="img" aria-label="Simulation of packed grains that jam and relax, with bright fringes where grains press together"></canvas>
-    <div><h3>Granular materials</h3>
-    <p>Avalanche dynamics, jamming criticality, and self-organized criticality in sandpile and shear-cell models.</p></div>
-  </article>
-  <article class="theme wide">
-    <canvas data-scene="active" role="img" aria-label="Simulation of self-propelled particles gathering into dense clusters, brighter where they are crowded"></canvas>
-    <div><h3>Active matter</h3>
-    <p>Self-propelled particle models (ABP, AOUP): collective motion, motility-induced phase separation, and flocking transitions in biological and synthetic systems.</p></div>
-  </article>
-  <div class="pair">
-    <article class="theme">
-      <canvas data-scene="lanes" role="img" aria-label="Simulation of two kinds of particle driven in opposite directions"></canvas>
+  <div class="themes">
+    <article class="theme jam">
+      <canvas data-scene="jam" role="img" aria-label="Simulation of packed grains that jam and relax, with bright fringes where grains press together"></canvas>
+      <div><h3>Granular materials</h3>
+      <p>Avalanche dynamics, jamming criticality, and self-organized criticality in sandpile and shear-cell models.</p></div>
+    </article>
+    <article class="theme active">
+      <canvas data-scene="active" role="img" aria-label="Simulation of self-propelled particles gathering into dense clusters, brighter where they are crowded"></canvas>
+      <div><h3>Active matter</h3>
+      <p>Self-propelled particle models (ABP, AOUP): collective motion, motility-induced phase separation, and flocking transitions in biological and synthetic systems.</p></div>
+    </article>
+    <article class="theme lanes">
+      <canvas data-scene="lanes" role="img" aria-label="Simulation of two kinds of particle driven in opposite directions, sorting into lanes"></canvas>
       <div><h3>Non-equilibrium systems</h3>
       <p>Entropy production, fluctuation theorems, and driven-dissipative dynamics in systems far from thermal equilibrium.</p></div>
     </article>
-    <article class="theme">
+    <article class="theme network">
       <canvas data-scene="network" role="img" aria-label="Network whose links open one by one until one cluster spans it"></canvas>
       <div><h3>Complex networks</h3>
       <p>Graph-theoretic approaches to biological interaction networks, percolation, and topological phase transitions.</p></div>
@@ -87,115 +89,100 @@
   </div>
 </section>
 
-<section id="conferences" class="block">
-  <h2>Conferences</h2>
-  <ol class="rows">
-    <li>
-      <time datetime="2026-12">Dec 2026</time>
-      <div>
-        <h3>CompFlu 2026</h3>
-        <p class="where">20th Annual International Conference on Complex Fluids, IIT Ropar</p>
-      </div>
-      <div>
-        <p><b>Poster:</b> <cite>Friction-controlled angle of repose and packing structure of bidisperse 2D sandpiles</cite>, with Kartika Karal and Dr. Prabhat K. Jaiswal.</p>
-        <p class="links"><a href="https://compflu2026.iitrpr.ac.in/">Conference site</a> <a href="certificates/CompFlu2026_Participation_Certificate.pdf">Certificate</a></p>
-      </div>
-    </li>
-    <li>
-      <time datetime="2026-07">Jul 2026</time>
-      <div>
-        <h3>CDCPB 2026</h3>
-        <p class="where">Symposium on Complex Dynamics in Chemistry, Physics, and Biology, IIT Jodhpur</p>
-      </div>
-      <div>
-        <p><b>Poster:</b> <cite>Friction-Driven Jamming in a Bidisperse 2D Granular Sandpile: A Discrete Element Method Study of Multi-Scale Structural Response</cite>, with Kartika Karal and Dr. Prabhat K. Jaiswal. I also volunteered in organizing and running the symposium.</p>
-        <p class="links"><a href="https://sites.google.com/iitj.ac.in/sophyc-2026">Symposium site</a> <a href="certificates/CDCPB2026_Poster_Presenter_Certificate.pdf">Presenter certificate</a> <a href="certificates/CDCPB2026_Volunteer_Certificate.pdf">Volunteer certificate</a></p>
-      </div>
-    </li>
-    <li>
-      <time datetime="2025-12">Dec 2025</time>
-      <div>
-        <h3>CompFlu 2025</h3>
-        <p class="where">National Conference on Complex Fluids and Soft Matter, IISc Bangalore</p>
-      </div>
-      <div>
-        <p>Attended sessions on computational approaches to complex fluids, soft matter rheology, and active matter.</p>
-      </div>
-    </li>
-    <li>
-      <time datetime="2023-03">Mar 2023</time>
-      <div>
-        <h3>ATMB 2023</h3>
-        <p class="where">Advanced Topics in Molecular Biology, IIIT Delhi</p>
-      </div>
-      <div>
-        <p>Attended a workshop on computational biology methods, biological network analysis, and biophysical simulations.</p>
-      </div>
-    </li>
-  </ol>
-</section>
-
 <section id="projects" class="block">
   <h2>Projects</h2>
   <div class="software">
     <a class="main" href="https://github.com/kkreboot/lammps_dashboard">
-      <h3>lammps_dashboard</h3>
-      <p>A dashboard for LAMMPS molecular dynamics runs, on the desktop or in the browser. It connects to clusters over SSH, works with SLURM, plots results live and includes an offline AI assistant.</p>
-      <span>Python</span>
+      <h3>lammps_<wbr>dashboard</h3>
+      <div>
+        <p>A dashboard for LAMMPS molecular dynamics runs, on the desktop or in the browser. It connects to clusters over SSH, works with SLURM, plots results live and includes an offline AI assistant.</p>
+        <span class="btn dark">View on GitHub</span>
+      </div>
     </a>
-    <a class="flake" href="https://github.com/kkreboot/Flake-Locator-Pro">
+    <a class="card" href="https://github.com/kkreboot/Flake-Locator-Pro">
       <img src="images/flake-locator.webp" alt="Microscope image of pale flakes scattered on a violet surface" width="1200" height="998" loading="lazy">
-      <h3>Flake-Locator-Pro</h3>
+      <div><h3>Flake-Locator-Pro</h3>
       <p>Finds and classifies flakes of 2D materials from optical contrast. Runs fully offline in the browser.</p>
-      <span>JavaScript</span>
+      <span>JavaScript</span></div>
     </a>
-    <a class="book" href="https://github.com/kkreboot/ai-in-science-hindi">
-      <img src="images/ai-in-science-hindi.webp" alt="Cover of the Hindi textbook Artificial Intelligence in Science" width="900" height="1273" loading="lazy">
-      <h3>ai-in-science-hindi</h3>
+    <a class="card" href="https://github.com/kkreboot/ai-in-science-hindi">
+      <img class="cover" src="images/ai-in-science-hindi.webp" alt="Cover of the Hindi textbook Artificial Intelligence in Science" width="900" height="1273" loading="lazy">
+      <div><h3>ai-in-science-hindi</h3>
       <p><span lang="hi">विज्ञान में कृत्रिम बुद्धिमत्ता</span>: an activity-based Hindi textbook that introduces AI through physics, chemistry and biology.</p>
-      <span>LaTeX, EPUB, Colab</span>
+      <span>LaTeX, EPUB, Colab</span></div>
     </a>
-    <a class="portal" href="https://github.com/kkreboot/course-portal">
-      <img src="images/course-portal.webp" alt="Marks page of the course portal, showing sample data" width="1400" height="669" loading="lazy">
-      <h3>course-portal</h3>
+    <a class="card" href="https://github.com/kkreboot/course-portal">
+      <img class="portal" src="images/course-portal.webp" alt="Marks page of the course portal, showing sample data" width="1400" height="669" loading="lazy">
+      <div><h3>course-portal</h3>
       <p>A student portal for marks, attendance, seating and doubts, run from Google Sheets. Shown here with sample data.</p>
-      <span>JavaScript</span>
+      <span>JavaScript</span></div>
     </a>
   </div>
   <article class="thesis">
     <div>
       <h3>Phase-slip in pentanol drops in parallel connected channels</h3>
       <p class="where">MSc project, Central University of Rajasthan, Dec 2022 to May 2023</p>
+    </div>
+    <div>
+      <p>I studied how pentanol drops oscillating in connected channels fall in and out of step. Controlled interactions produced a phase shift that settled into stable anti-phase oscillation. How long that state lasted depended on the interaction width, which also led to other forms of synchronization, including frequency entrainment.</p>
       <p class="where">Guided by <a href="https://manishshrimali.com/">Prof. Manish Dev Shrimali</a> (Central University of Rajasthan) and <a href="https://www.phy.iitb.ac.in/en/employee-profile/punit-parmananda">Prof. Punit Parmananda</a> (IIT Bombay)</p>
     </div>
-    <p>I studied how pentanol drops oscillating in connected channels fall in and out of step. Controlled interactions produced a phase shift that settled into stable anti-phase oscillation. How long that state lasted depended on the interaction width, which also led to other forms of synchronization, including frequency entrainment.</p>
   </article>
+</section>
+
+<section id="conferences" class="block">
+  <h2>Conferences</h2>
+  <div class="talks">
+    <article class="poster">
+      <time datetime="2026-12">December 2026</time>
+      <h3>CompFlu 2026</h3>
+      <p class="where">20th Annual International Conference on Complex Fluids, IIT Ropar</p>
+      <p><b>Poster:</b> <cite>Friction-controlled angle of repose and packing structure of bidisperse 2D sandpiles</cite>, with Kartika Karal and Dr. Prabhat K. Jaiswal.</p>
+      <p class="links"><a href="https://compflu2026.iitrpr.ac.in/">Conference site</a> <a href="certificates/CompFlu2026_Participation_Certificate.pdf">Certificate</a></p>
+    </article>
+    <article class="poster">
+      <time datetime="2026-07">July 2026</time>
+      <h3>CDCPB 2026</h3>
+      <p class="where">Symposium on Complex Dynamics in Chemistry, Physics, and Biology, IIT Jodhpur</p>
+      <p><b>Poster:</b> <cite>Friction-Driven Jamming in a Bidisperse 2D Granular Sandpile: A Discrete Element Method Study of Multi-Scale Structural Response</cite>, with Kartika Karal and Dr. Prabhat K. Jaiswal. I also volunteered in organizing and running the symposium.</p>
+      <p class="links"><a href="https://sites.google.com/iitj.ac.in/sophyc-2026">Symposium site</a> <a href="certificates/CDCPB2026_Poster_Presenter_Certificate.pdf">Presenter certificate</a> <a href="certificates/CDCPB2026_Volunteer_Certificate.pdf">Volunteer certificate</a></p>
+    </article>
+    <article>
+      <time datetime="2025-12">December 2025</time>
+      <h3>CompFlu 2025</h3>
+      <p class="where">National Conference on Complex Fluids and Soft Matter, IISc Bangalore</p>
+      <p>Attended sessions on computational approaches to complex fluids, soft matter rheology, and active matter.</p>
+    </article>
+    <article>
+      <time datetime="2023-03">March 2023</time>
+      <h3>ATMB 2023</h3>
+      <p class="where">Advanced Topics in Molecular Biology, IIIT Delhi</p>
+      <p>Attended a workshop on computational biology methods, biological network analysis, and biophysical simulations.</p>
+    </article>
+  </div>
 </section>
 
 <section id="about" class="block">
   <h2>About</h2>
   <div class="about">
-    <img src="photo.webp" alt="Krishna Kumar Godara" width="720" height="720" loading="lazy">
-    <div>
+    <div class="portrait"><img src="photo.webp" alt="Krishna Kumar Godara" width="720" height="720" loading="lazy"></div>
+    <div class="bio">
       <p class="big">I combine simulation with analytical methods to study phenomena far from equilibrium, from active biological matter to granular avalanches.</p>
       <h3>Education</h3>
       <dl>
         <div><dt>2024 to present</dt><dd><b>PhD Research Fellow (JRF)</b><br>Indian Institute of Technology Jodhpur</dd></div>
         <div><dt>2018 to 2023</dt><dd><b>Integrated MSc Physics</b><br>Central University of Rajasthan, CGPA 7.26</dd></div>
       </dl>
-      <h3>National examinations</h3>
-      <dl>
-        <div><dt>2024</dt><dd><b>CSIR-UGC NET, Physical Sciences: All India Rank 46</b><br>Score 106.25 of 200. Awarded JRF and eligible for Assistant Professor. <a href="certificates/CSIR_UGC_NET_JRF_June2024.pdf">Certificate</a></dd></div>
-        <div><dt>2024</dt><dd><b>GATE Physics: All India Rank 1982</b><br>Score 405. <a href="certificates/GATE2024_Physics_Scorecard.pdf">Scorecard</a></dd></div>
-        <div><dt>2021</dt><dd><b>IIT JAM Physics</b></dd></div>
-        <div><dt>2018</dt><dd><b>CUCET Physics</b></dd></div>
-      </dl>
-      <h3>Tools</h3>
-      <dl>
-        <div><dt>Simulation</dt><dd>LAMMPS, GROMACS, OVITO, Linux and HPC</dd></div>
-        <div><dt>Code</dt><dd>Python (NumPy, SciPy, Matplotlib), C, MATLAB, LaTeX</dd></div>
-        <div><dt>Analysis and design</dt><dd>ImageJ, Tracker, Figma, Photoshop</dd></div>
-      </dl>
+    </div>
+    <div class="exams">
+      <article><p class="rank">All India Rank 46</p><h3>CSIR-UGC NET 2024, Physical Sciences</h3><p>Score 106.25 of 200. Awarded JRF and eligible for Assistant Professor.</p><p class="links"><a href="certificates/CSIR_UGC_NET_JRF_June2024.pdf">Certificate</a></p></article>
+      <article><h3>GATE Physics 2024</h3><p>All India Rank 1982, score 405.</p><p class="links"><a href="certificates/GATE2024_Physics_Scorecard.pdf">Scorecard</a></p></article>
+      <article><h3>Also qualified</h3><p>IIT JAM Physics, 2021</p><p>CUCET Physics, 2018</p></article>
+    </div>
+    <div class="tools">
+      <div><h3>Simulation</h3><p>LAMMPS, GROMACS, OVITO, Linux and HPC</p></div>
+      <div><h3>Code</h3><p>Python (NumPy, SciPy, Matplotlib), C, MATLAB, LaTeX</p></div>
+      <div><h3>Analysis and design</h3><p>ImageJ, Tracker, Figma, Photoshop</p></div>
       <details>
         <summary>Courses</summary>
         <ul>
@@ -214,10 +201,12 @@
 </main>
 
 <footer id="contact">
-  <div>
+  <div class="reach">
     <h2>Get in touch</h2>
-    <p>I'm happy to discuss research ideas and collaborations in computational physics.</p>
-    <p><a class="mail" href="mailto:kkgodara2000@gmail.com">kkgodara2000@gmail.com</a></p>
+    <div>
+      <p>I'm happy to discuss research ideas and collaborations in computational physics.</p>
+      <a class="btn" href="mailto:kkgodara2000@gmail.com">kkgodara2000@gmail.com</a>
+    </div>
   </div>
   <div class="foot">
     <p>Department of Physics, IIT Jodhpur, 342037</p>

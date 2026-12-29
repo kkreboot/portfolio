@@ -46,7 +46,7 @@
     vec3 a = 3.14159 * n * vec3(0.82, 1.0, 1.2), light = sin(a) * sin(a);
     light = mix(vec3(0.55), light, exp(-0.28 * max(n - 1.0, 0.0)));
     float rim = smoothstep(0.80, 0.97, r);
-    vec3 glass = mix(vec3(0.055, 0.082, 0.150), vec3(0.150, 0.215, 0.350), rim);
+    vec3 glass = mix(vec3(0.098, 0.055, 0.255), vec3(0.360, 0.290, 0.700), rim);
     vec3 c = glass + light * (1.0 - 0.45 * rim) * vec3(1.0, 0.97, 0.98);
     float o = edge * alpha; colour = vec4(min(c, 1.0) * o, o);
   }`;
@@ -260,7 +260,7 @@
     /* Random geometric network whose links open one by one until a giant cluster spans it. */
     network(canvas) {
       const R = rng(12), ctx = canvas.getContext("2d"); let W, H, p = [], e = [], nb = [], order = [], t = 0.9, hover = null, shown = -1;
-      const shades = Array.from({ length: 28 }, (_, k) => `rgb(${fringe(0.22 + 0.95 * k / 27, 235).map((v) => 20 + v)})`);
+      const shades = Array.from({ length: 28 }, (_, k) => `rgb(${fringe(0.22 + 0.76 * k / 27, 235).map((v) => 20 + v)})`);
       function draw(frac) {
         const open = Math.round(frac * e.length); if (open === shown) return; shown = open;
         const root = p.map((_, i) => i), size = p.map(() => 1), find = (i) => { while (root[i] !== i) i = root[i] = root[root[i]]; return i; };
@@ -274,8 +274,8 @@
         const bins = shades.map(() => []), dim = [];
         for (let k = 0; k < open; k++) { const h = hop[e[k][0]]; (h < 0 ? dim : bins[Math.min(27, Math.floor(28 * h / (far + 1)))]).push(e[k]); }
         const lines = (list, c, w) => { ctx.beginPath(); for (const [i, j] of list) { ctx.moveTo(p[i][0], p[i][1]); ctx.lineTo(p[j][0], p[j][1]); } ctx.strokeStyle = c; ctx.lineWidth = w; ctx.stroke(); };
-        lines(dim, "#2c3a57", 1.2); bins.forEach((b, k) => b.length && lines(b, shades[k], 2.2));
-        ctx.beginPath(); p.forEach((q, i) => { if (hop[i] < 0) { ctx.moveTo(q[0] + 1.8, q[1]); ctx.arc(q[0], q[1], 1.8, 0, TAU); } }); ctx.fillStyle = "#40517a"; ctx.fill();
+        lines(dim, "#2f6a70", 1.2); bins.forEach((b, k) => b.length && lines(b, shades[k], 2.2));
+        ctx.beginPath(); p.forEach((q, i) => { if (hop[i] < 0) { ctx.moveTo(q[0] + 1.8, q[1]); ctx.arc(q[0], q[1], 1.8, 0, TAU); } }); ctx.fillStyle = "#4d8f94"; ctx.fill();
         p.forEach((q, i) => { if (hop[i] >= 0) { ctx.beginPath(); ctx.arc(q[0], q[1], 3, 0, TAU); ctx.fillStyle = shades[Math.min(27, Math.floor(28 * hop[i] / (far + 1)))]; ctx.fill(); } });
       }
       canvas.addEventListener("pointermove", (ev) => { const b = canvas.getBoundingClientRect(); hover = (ev.clientX - b.left) / b.width; });
@@ -349,6 +349,12 @@
       frame() { const t0 = performance.now(); for (let k = 0; k < 7 && performance.now() - t0 < 9; k++) step(); draw(); }
     };
   }
+
+  /* Small-screen menu */
+  const menu = document.querySelector(".menu"), nav = $("nav");
+  const toggle = (open) => { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };
+  menu.addEventListener("click", () => toggle(!nav.classList.contains("open")));
+  nav.addEventListener("click", () => toggle(false));
 
   document.querySelectorAll("canvas[data-scene]").forEach((c) => play(c, scenes[c.dataset.scene](c)));
 })();
