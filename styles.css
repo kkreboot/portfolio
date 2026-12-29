@@ -77,7 +77,7 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 0; bo
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; }
 .portrait { background: var(--amber); border-radius: var(--round); padding: clamp(28px, 3.4vw, 48px); display: grid; place-items: center; } .portrait img { width: 100%; max-width: 340px; height: auto; border-radius: 50%; }
 .bio { background: var(--card); border-radius: var(--round); padding: clamp(28px, 3.4vw, 48px); } .big { font: 700 clamp(1.375rem, 2.1vw, 1.875rem)/1.3 var(--display); letter-spacing: -0.02em; }
-.bio h3 { margin: 32px 0 14px; } dl { display: grid; gap: 16px; } dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 20px; } dt { color: var(--soft); }
+.bio h3 { margin: 32px 0 14px; } dl { display: grid; gap: 16px; } dl > div { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 4px 20px; } dt { color: var(--soft); }
 .exams, .tools { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .exams { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
 .exams article:first-child { background: var(--violet); color: #fff; } .exams article:first-child .links { color: #fff; } .exams article:first-child .rank { color: var(--amber); }
