@@ -11,8 +11,9 @@
 <meta property="og:url" content="https://kkreboot.github.io/portfolio/">
 <meta property="og:title" content="Krishna Kumar Godara | Computational physics, IIT Jodhpur">
 <meta property="og:description" content="PhD researcher simulating granular matter, active matter and other systems far from equilibrium.">
-<meta property="og:image" content="https://kkreboot.github.io/portfolio/photo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://kkreboot.github.io/portfolio/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090d18">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -20,7 +21,8 @@
 </head>
 <body>
 <a class="skip" href="#research">Skip to content</a>
-<header class="bar" id="top">
+<div class="first" id="top">
+<header class="bar">
   <a class="name" href="#top">Krishna Kumar Godara</a>
   <nav aria-label="Main">
     <a href="#research">Research</a>
@@ -31,52 +33,54 @@
     <a href="Resume_v2_1.pdf">CV</a>
   </nav>
 </header>
-
-<main>
 <section class="hero" aria-labelledby="title">
-  <div class="intro">
-    <h1 id="title">I study how grains hold each other up.</h1>
-    <p>I'm a PhD researcher in computational physics at IIT Jodhpur, working with <a href="https://home.iitj.ac.in/~prabhat.jaiswal/">Dr. Prabhat K. Jaiswal</a>. I simulate granular matter, active matter and other systems far from equilibrium.</p>
+  <div class="stage">
+    <canvas id="pile" role="img" aria-label="Live simulation of grains poured into a pile, coloured by the forces inside each grain"></canvas>
+    <div class="intro">
+      <h1 id="title">I study how grains hold each other up.</h1>
+      <p>I'm a PhD researcher in computational physics at IIT Jodhpur, working with <a href="https://home.iitj.ac.in/~prabhat.jaiswal/">Dr. Prabhat K. Jaiswal</a>. I simulate granular matter, active matter and other systems far from equilibrium.</p>
+    </div>
   </div>
-  <canvas id="pile" role="img" aria-label="Live simulation of large and small grains being poured into a pile"></canvas>
   <div class="ground">
+    <p><span class="press">Press on the pile. </span>Color shows stress inside each grain, as if seen through polarized light.</p>
     <div class="slider">
-      <label for="mu">Friction between grains <output id="mu-out" for="mu">0.50</output></label>
+      <label for="mu">Friction <output id="mu-out" for="mu">0.50</output></label>
       <input id="mu" type="range" min="0.1" max="1" step="0.05" value="0.5">
     </div>
-    <div class="buttons">
-      <button id="again" type="button">Pour again</button>
-      <button id="forces" type="button" aria-pressed="false">Show forces</button>
-    </div>
-    <p>A small simulation running in your browser. It is an illustration, not research data.</p>
+    <button id="again" type="button">Pour again</button>
   </div>
 </section>
+</div>
 
-<section id="research" class="block">
-  <h2>Research</h2>
-  <div class="themes">
-    <article class="lead">
-      <canvas data-figure="granular" role="img" aria-label="Drawing of packed grains with lines showing the forces between them"></canvas>
-      <div><h3>Granular materials</h3>
-      <p>Avalanche dynamics, jamming criticality, and self-organized criticality in sandpile and shear-cell models.</p></div>
+<main>
+
+<section id="research">
+  <div class="block head">
+    <h2>Research</h2>
+    <p>Four kinds of system, one question: how does order come out of many simple parts? Every picture here is a small simulation running in your browser. They are illustrations, not research data.</p>
+  </div>
+  <article class="theme wide">
+    <canvas data-scene="jam" role="img" aria-label="Simulation of packed grains that jam and relax, with bright fringes where grains press together"></canvas>
+    <div><h3>Granular materials</h3>
+    <p>Avalanche dynamics, jamming criticality, and self-organized criticality in sandpile and shear-cell models.</p></div>
+  </article>
+  <article class="theme wide">
+    <canvas data-scene="active" role="img" aria-label="Simulation of self-propelled particles gathering into dense clusters, brighter where they are crowded"></canvas>
+    <div><h3>Active matter</h3>
+    <p>Self-propelled particle models (ABP, AOUP): collective motion, motility-induced phase separation, and flocking transitions in biological and synthetic systems.</p></div>
+  </article>
+  <div class="pair">
+    <article class="theme">
+      <canvas data-scene="lanes" role="img" aria-label="Simulation of two kinds of particle driven in opposite directions"></canvas>
+      <div><h3>Non-equilibrium systems</h3>
+      <p>Entropy production, fluctuation theorems, and driven-dissipative dynamics in systems far from thermal equilibrium.</p></div>
     </article>
-    <article>
-      <canvas data-figure="active" role="img" aria-label="Animation of self-propelled particles aligning with their neighbours"></canvas>
-      <h3>Active matter</h3>
-      <p>Self-propelled particle models (ABP, AOUP): collective motion, motility-induced phase separation, and flocking transitions in biological and synthetic systems.</p>
-    </article>
-    <article>
-      <canvas data-figure="driven" role="img" aria-label="Drawing of random walks drifting in one direction under a driving force"></canvas>
-      <h3>Non-equilibrium systems</h3>
-      <p>Entropy production, fluctuation theorems, and driven-dissipative dynamics in systems far from thermal equilibrium.</p>
-    </article>
-    <article>
-      <canvas data-figure="network" role="img" aria-label="Drawing of a random network with its largest connected cluster highlighted"></canvas>
-      <h3>Complex networks</h3>
-      <p>Graph-theoretic approaches to biological interaction networks, percolation, and topological phase transitions.</p>
+    <article class="theme">
+      <canvas data-scene="network" role="img" aria-label="Network whose links open one by one until one cluster spans it"></canvas>
+      <div><h3>Complex networks</h3>
+      <p>Graph-theoretic approaches to biological interaction networks, percolation, and topological phase transitions.</p></div>
     </article>
   </div>
-  <p class="note">These drawings are generated in your browser as illustrations. They do not show research data.</p>
   <div class="pubs">
     <h3>Publications</h3>
     <p>Manuscripts are in progress. Papers will be listed here once they are out.</p>
@@ -91,6 +95,8 @@
       <div>
         <h3>CompFlu 2026</h3>
         <p class="where">20th Annual International Conference on Complex Fluids, IIT Ropar</p>
+      </div>
+      <div>
         <p><b>Poster:</b> <cite>Friction-controlled angle of repose and packing structure of bidisperse 2D sandpiles</cite>, with Kartika Karal and Dr. Prabhat K. Jaiswal.</p>
         <p class="links"><a href="https://compflu2026.iitrpr.ac.in/">Conference site</a> <a href="certificates/CompFlu2026_Participation_Certificate.pdf">Certificate</a></p>
       </div>
@@ -100,6 +106,8 @@
       <div>
         <h3>CDCPB 2026</h3>
         <p class="where">Symposium on Complex Dynamics in Chemistry, Physics, and Biology, IIT Jodhpur</p>
+      </div>
+      <div>
         <p><b>Poster:</b> <cite>Friction-Driven Jamming in a Bidisperse 2D Granular Sandpile: A Discrete Element Method Study of Multi-Scale Structural Response</cite>, with Kartika Karal and Dr. Prabhat K. Jaiswal. I also volunteered in organizing and running the symposium.</p>
         <p class="links"><a href="https://sites.google.com/iitj.ac.in/sophyc-2026">Symposium site</a> <a href="certificates/CDCPB2026_Poster_Presenter_Certificate.pdf">Presenter certificate</a> <a href="certificates/CDCPB2026_Volunteer_Certificate.pdf">Volunteer certificate</a></p>
       </div>
@@ -109,6 +117,8 @@
       <div>
         <h3>CompFlu 2025</h3>
         <p class="where">National Conference on Complex Fluids and Soft Matter, IISc Bangalore</p>
+      </div>
+      <div>
         <p>Attended sessions on computational approaches to complex fluids, soft matter rheology, and active matter.</p>
       </div>
     </li>
@@ -117,6 +127,8 @@
       <div>
         <h3>ATMB 2023</h3>
         <p class="where">Advanced Topics in Molecular Biology, IIIT Delhi</p>
+      </div>
+      <div>
         <p>Attended a workshop on computational biology methods, biological network analysis, and biophysical simulations.</p>
       </div>
     </li>
@@ -131,19 +143,22 @@
       <p>A dashboard for LAMMPS molecular dynamics runs, on the desktop or in the browser. It connects to clusters over SSH, works with SLURM, plots results live and includes an offline AI assistant.</p>
       <span>Python</span>
     </a>
-    <a href="https://github.com/kkreboot/Flake-Locator-Pro">
+    <a class="flake" href="https://github.com/kkreboot/Flake-Locator-Pro">
+      <img src="images/flake-locator.webp" alt="Microscope image of pale flakes scattered on a violet surface" width="1200" height="998" loading="lazy">
       <h3>Flake-Locator-Pro</h3>
       <p>Finds and classifies flakes of 2D materials from optical contrast. Runs fully offline in the browser.</p>
       <span>JavaScript</span>
     </a>
-    <a href="https://github.com/kkreboot/ai-in-science-hindi">
+    <a class="book" href="https://github.com/kkreboot/ai-in-science-hindi">
+      <img src="images/ai-in-science-hindi.webp" alt="Cover of the Hindi textbook Artificial Intelligence in Science" width="900" height="1273" loading="lazy">
       <h3>ai-in-science-hindi</h3>
       <p><span lang="hi">विज्ञान में कृत्रिम बुद्धिमत्ता</span>: an activity-based Hindi textbook that introduces AI through physics, chemistry and biology.</p>
       <span>LaTeX, EPUB, Colab</span>
     </a>
-    <a href="https://github.com/kkreboot/course-portal">
+    <a class="portal" href="https://github.com/kkreboot/course-portal">
+      <img src="images/course-portal.webp" alt="Marks page of the course portal, showing sample data" width="1400" height="669" loading="lazy">
       <h3>course-portal</h3>
-      <p>A student portal for marks, attendance, seating and doubts, run from Google Sheets.</p>
+      <p>A student portal for marks, attendance, seating and doubts, run from Google Sheets. Shown here with sample data.</p>
       <span>JavaScript</span>
     </a>
   </div>
